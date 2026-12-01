@@ -22,6 +22,16 @@ Namada Protocol serves as a Layer 1 platform based on proof-of-stake consensus, 
 
 Namada prioritizes privacy by implementing an enhanced iteration of the Multi-Asset Shielded Pool (MASP) circuit. This upgraded version enables all types of assets, including both fungible and non-fungible tokens, to utilize a shared shielded set just exactly as that of Zcash. As a result, the act of transferring supported assets on Namada becomes distinct as it becomes difficult to identify due to the high level of privacy involved. Also, the latest update to the Multi Asset Shielded Pool circuit enables shielded set rewards which is a groundbreaking feature or incentive that allocates resources to promote privacy as a public good.
 
+## Current Status (2026)
+
+> **TL;DR:** Namada mainnet is live. It launched on 3 December 2024 and finished its five-phase rollout in mid-2025, so shielding, shielding rewards and NAM transfers are all enabled. Connections today run over IBC; an Ethereum connection is still on the roadmap.
+
+- **Mainnet launch:** Genesis was on 3 December 2024, starting Phase 1 (proof-of-stake and governance). Source: [Namada Mainnet is Live](https://namada.net/blog/namada-mainnet-is-live)
+- **Rollout complete:** The Namada team declared the mainnet launch complete on 20 June 2025, with NAM transfers enabled. Source: [Namada Mainnet Launch is Complete](https://namada.net/blog/namada-mainnet-launch-is-complete)
+- **Shielding rewards:** Enabled by on-chain governance in Phase 4. Source: [Namada mainnet launch phases](https://namada.net/mainnet-launch)
+- **Bridges:** Namada is IBC-compatible today (assets such as ATOM, OSMO, TIA, USDC via Noble, UM, NYM and NTRN). Ethereum, Solana and Bitcoin connections are planned via bridges such as IBC Eureka and Wormhole, so the Ethereum bridge described below is the original design, not a live feature. Source: [Namada post-launch roadmap](https://namada.net/blog/namada-roadmap)
+- **Zcash alliance:** The ZEC-to-NAM shielded airdrop tooling (ZAIR), funded by a Zcash Community Grant, completed its final milestone in April 2026. A ZEC bridge to Namada is still future work. Source: [ZEC-NAM shielded airdrop grant thread](https://forum.zcashcommunity.com/t/grant-application-zec-nam-shielded-airdrop-protocol/52759)
+
 ## Ethereum Bridge + IBC Compatible
 
 The integration of the Ethereum bridge into Namada eliminates the need for a separate protocol, as it becomes an integral part of the Namada ecosystem. Validators within Namada are entrusted with running the bridge alongside the core Namada protocol. These validators also serve as relayers when it comes to transferring assets to Namada, making the involvement of additional actors unnecessary. On the other hand, when transferring assets to Ethereum, external parties (known as relayers) are involved, although they bear no responsibility for validating or securing the bridge.
