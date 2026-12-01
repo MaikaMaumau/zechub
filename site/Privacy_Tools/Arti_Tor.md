@@ -3,11 +3,12 @@
 # **Arti: The Next-Generation Tor Client in Rust**
 ![Atri Logo](/content-images/_unavailable.svg)
 
-**Arti** is the Tor Project's initiative to build a next-generation **Tor** client using the **Rust** programming language. Arti is designed to be modular, embeddable, and production-ready, providing a more secure and efficient implementation of the **Tor** anonymity protocols. With **Arti version 1.4.0**, several significant updates have been introduced:
+**Arti** is the Tor Project's initiative to build a next-generation **Tor** client using the **Rust** programming language. Arti is designed to be modular, embeddable, and production-ready, providing a more secure and efficient implementation of the **Tor** anonymity protocols. The latest release is **Arti 2.8.0** (November 3, 2026), which:
 
-- A **new RPC interface** for enhanced interaction.
-- Preparatory work for **relay support**.
-- Improvements in **service-side onion service denial-of-service resistance**.
+- Continues development toward running Arti as a **relay** and **directory authority** (computing consensus from votes, bootstrapping router and microdescriptors, relay bandwidth rate-limiting, descriptor encoding, and a relay DNS cache).
+- Fixes several **low-severity security issues**, so `arti` and `arti-client` users (especially onion service operators) should upgrade as soon as possible.
+
+See the [Arti 2.8.0 release announcement](https://blog.torproject.org/arti_2_8_0_released/) and the [CHANGELOG](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md) for details.
 
 This release continues the Tor Project's efforts to offer better security, performance, and modularity for Tor users and developers.
 
@@ -35,7 +36,7 @@ Before you can build Arti from source, you need to have the latest stable versio
    rustc --version
    ```
 
-This will confirm that you have the latest stable version of Rust installed on your system.
+This will confirm that you have the latest stable version of Rust installed on your system. Arti's current Minimum Supported Rust Version (MSRV) is **1.92**.
 
 #### **Note for Windows Users**:
 - Rust can be installed on Windows via [**rustup**](https://rustup.rs/), a toolchain installer. Ensure that you've also set up a compatible build environment (you may need **Visual Studio Build Tools** on Windows).
@@ -70,8 +71,10 @@ Once you've cloned the repository, you need to build Arti using **Cargo**, which
 #### To Build Arti:
 1. In the terminal, run the following command:
    ```sh
-   cargo build --release
+   cargo build -p arti --locked --release
    ```
+
+> ⚠ **Safety note:** always include `-p arti` when building for real use. A plain `cargo build` may enable unintended (including experimental) features through Cargo feature unification. By default the compiler also embeds filesystem paths (which can include your username) in the binary; see `doc/safer-build.md` in the repository if that matters to you.
 
 This command compiles the Arti code and optimizes it for production (the *--release* flag). The binary will be created in the *target/release* directory.
 
@@ -164,7 +167,7 @@ If you're interested in contributing to the development of **Arti**, you can exp
 
 ### **Additional Notes**:
 
-- **Pre-built Binaries**: As of now, **Arti** does not provide official pre-built binaries. You must build the client from source as described above.
+- **Pre-built Binaries**: As of Arti 2.8.0, the Tor Project still does not publish official pre-built binaries, so build from source as described above. Third-party binary mirrors exist but are not official; avoid them for anything privacy-sensitive.
 - **Rust Knowledge**: If you are contributing to Arti, note that the codebase is still evolving, and there may be changes or refactoring as new features are added.
 
 ---
