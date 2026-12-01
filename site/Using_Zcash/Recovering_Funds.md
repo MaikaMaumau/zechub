@@ -4,6 +4,14 @@
 
 # Zcash Wallet Fund Recovery
 
+## TL;DR
+
+- **Start from what you have**, not the tool you remember: a seed phrase, a `wallet.dat`, a standalone spending key, or only a viewing key each lead to a different path.
+- **Zkool** handles ordinary non-Sprout restores from supported seeds and keys; **Argos** handles Zecwallet Lite seeds, legacy wallet files, and standalone Sapling/Sprout keys.
+- **Everything ends in Ironwood.** Sprout goes through Sapling first; Sapling and Orchard move straight to Ironwood.
+- **Sprout is time-sensitive:** the current Sprout migration path stops working when NU7 activates (planned for November 5, 2026).
+- **A viewing key cannot move funds**, and anyone who asks for your seed "to help recover" it is scamming you.
+
 **Why keep your recovery material?**
 
 Seeds, spending keys, viewing keys, and wallet files are not interchangeable. A seed phrase can derive wallet keys for many wallets, but it does not replace every legacy key or wallet file. A viewing key can reveal shielded activity but cannot authorize a spend.
@@ -200,6 +208,17 @@ YWallet was the recommended recovery tool on this page for a long time, and many
 Its developer now states that YWallet no longer supports Zcash since the Ironwood update and directs Zcash users to **Zkool**, the maintained successor. Preserve old YWallet seed/key material, but do not begin a new Zcash migration in YWallet.
 
 If you already have Zcash recovery material from YWallet, restore it in Zkool using the supported seed/key path above.
+
+## Common Mistakes
+
+- **Typing a seed into a website.** Recovery tools run on your own machine; the Argos site is only the download and user guide.
+- **Stopping at Sapling.** Recovered Sprout funds land in Sapling and still need to move onward to Ironwood.
+- **Expecting a viewing key to recover funds.** It gives read-only access and cannot authorize a spend.
+- **Importing a Zecwallet Lite seed into a modern wallet and assuming it's empty.** Its derivation differs, so funds at extra addresses can be missed; use Argos.
+- **Starting a new migration in YWallet.** It no longer supports Zcash after Ironwood; restore the same material in Zkool.
+- **Using an old Argos build.** Builds older than 1.1.0 construct sweeps the network rejects; use the current release.
+- **Deleting the original wallet file too early.** Keep it until every pool is swept and the destination wallet shows the funds.
+- **Trusting a recovery firm that contacts you first.** Confirm any firm's official domain yourself, and never hand over a working seed.
 
 ## Related pages
 
