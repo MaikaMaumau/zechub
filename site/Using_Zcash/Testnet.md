@@ -1,5 +1,7 @@
 # Zcash Testnet
 
+> **TL;DR:** Testnet is a practice copy of the Zcash network. It runs the same rules as Mainnet, but its coins (TAZ) have no value, so you can build, test wallets and nodes, and try network upgrades before they go live, without risking real ZEC. Get TAZ free from a faucet, and never send real ZEC to a Testnet address.
+
 ## What Is the Zcash Testnet?
 
 **Zcash Testnet** is a parallel blockchain to the real Zcash main network (Mainnet) that replicates the exact protocol, rules, and transaction logic - but with two key differences:
@@ -206,3 +208,14 @@ Once enabled, wallets can send and receive TAZ, test shielded transactions, and 
 - Use cases: developer testing, node testing, exchange integration, research, and education  
 - **TAZ coins** are used instead of ZEC and have no real value  
 - Testnet is essential before deploying features live on Mainnet
+
+---
+
+## Related Pages
+
+- [Faucets](/using-zcash/faucets) — where to get free TAZ for testing
+- [Network Upgrades](/start-here/network-upgrades) — the upgrades that activate on Testnet first
+- [Zebra Full Node](/zcash-tech/zebra-full-node) — the maintained node you can run against Testnet
+- [zcashd to Zebra and Zallet migration guide](/guides/migration-guide-zcashd-to-zebrad-zallet) — moving off the retired `zcashd`
+- [Unified Addresses](/using-zcash/unified-addresses) — the address type to practice with on Testnet
+- [Wallets](/wallets) — find a wallet, then check whether it supports Testnet
