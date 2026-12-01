@@ -60,12 +60,11 @@ Privacy policy defaults to `FullPrivacy`. That is the right default for a shield
 
 ## Script defects
 
-These are in the tree as of 8 October 2026. Do not run `shieldNewsletter.sh` until they are fixed.
+These were checked against the scripts in the tree on 24 October 2026. Do not run `shieldNewsletter.sh` until they are fixed.
 
-- `[[ bytesInFile -lt 512 ]]` is missing `$`. The single-memo branch never runs.
-- The chunk loop stores hex, then `hex2ascii` decodes it, then `txBuilderFromFile.sh` encodes it again. The last chunk is not flushed unless a later line overflows 512. A long line is not split. It is sent whole and can exceed the 512-byte memo.
-- `txBuilderFromFile.sh` calls `./zallet rpc` with no config path, and expects the binary in the current directory. Use `zallet -c <config> rpc`.
-- `toCurl.sh` talks to Zebra on port 8232 with a cookie, and calls `getinfo` and `sendmany`. Zallet does not provide `sendmany`. The mine-wait loop also uses `[[ chainHeight -gt temp ]]` without `$`, so it does not wait.
+- `shieldNewsletter.sh` now packs the note into chunks of at most 512 bytes, splits long lines, keeps the last partial chunk, and hands plain text to `txBuilderFromFile.sh`, which hex-encodes it once. Set `DRY_RUN=1` to print the memos without sending.
+- `txBuilderFromFile.sh` now wraps Zallet in a shell function that passes `-d /var/lib/zallet -c /var/lib/zallet/zallet.toml` and runs it as the `zebra` user with `sudo`. Edit those paths and the hard-coded `from` address to match your own setup.
+- `toCurl.sh` talks to Zebra on port 8232 with a cookie, and calls `getinfo` and `sendmany`. Zallet does not provide `sendmany`. `txBuilderFromFile.sh` also calls `toCurl.sh` without `./`, so it only works if the folder is on your `PATH`.
 - `z_gettotalbalance 0 true` is passed as extra positional arguments. Check `rpc help z_gettotalbalance` on the binary you run before using that call.
 - Each chunk sends `0.0001` ZEC to every recipient. The ZIP 317 fee is on top. A long note to many addresses spends more than the dust amounts.
 
